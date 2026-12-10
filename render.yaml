@@ -2,6 +2,7 @@ services:
   - type: web
     name: team-nova-career-platform
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
     startCommand: gunicorn core.wsgi:application
     envVars:
@@ -20,5 +21,6 @@ services:
 
 databases:
   - name: team-nova-db
+    plan: free
     databaseName: team_nova
     user: team_nova
