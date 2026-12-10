@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: team-nova-career-platform
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate
+    startCommand: gunicorn core.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: team-nova-db
+          property: connectionString
+
+databases:
+  - name: team-nova-db
+    databaseName: team_nova
+    user: team_nova
